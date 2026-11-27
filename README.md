@@ -1,9 +1,61 @@
-# URL Shortener em TypeScript
+# TypeScript URL Shortener
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bun](https://img.shields.io/badge/Bun-1.3-000000?logo=bun&logoColor=white)](https://bun.sh/)
 [![SQLite](https://img.shields.io/badge/SQLite-embedded-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![CI](https://github.com/edusotho32/url-shortener-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/edusotho32/url-shortener-typescript/actions/workflows/ci.yml)
+
+> 🌐 **Language / Idioma:** English | [Versão em Português](#-versão-em-português)
+
+An academic full-stack application to create short links, persist URLs in SQLite, handle 302 redirects, and track click counts. The portfolio version emphasizes clean separation of concerns, testable persistence, and explicit HTTP error handling without monolithic frameworks.
+
+## Engineering Problem
+
+Even a minimal URL shortener must handle code collisions, input validation, unique database constraints, atomic hit counting, and test isolation. This repository implements these business invariants using Bun's native HTTP and SQLite APIs.
+
+```mermaid
+flowchart LR
+    B[Browser / Client] -->|POST /api/shorten| H[HTTP Handler]
+    H --> V[Validation & Code Generation]
+    V --> R[Repository Layer]
+    R --> S[(SQLite Database)]
+    B -->|GET /:code| H
+    H -->|302 Redirect + Increment Hit Count| B
+```
+
+## Running Locally
+
+Requires Bun 1.3 or newer.
+
+```powershell
+bun install
+bun run dev
+```
+
+The application runs on [http://localhost:3000](http://localhost:3000). Copy `.env.example` to `.env` only if you need custom port or database path overrides.
+
+## Tests and Typecheck
+
+```powershell
+bun test
+bun run typecheck
+```
+
+Unit tests run against an in-memory SQLite instance, asserting validation, persistence, slug generation, conflict handling, redirects, and atomic click increments.
+
+## Endpoints
+
+| Method | Route | Description |
+|---|---|---|
+| `POST` | `/api/shorten` | Creates an automatic or custom short link |
+| `GET` | `/api/urls` | Lists all URLs sorted in descending order |
+| `GET` | `/:code` | Records the access hit and responds with `302 Found` |
+
+---
+
+# 🇧🇷 Versão em Português
+
+# URL Shortener em TypeScript
 
 Aplicação acadêmica full stack para criar códigos curtos, persistir URLs em SQLite, redirecionar acessos e contabilizar cliques. A versão de portfólio enfatiza separação de responsabilidades, persistência testável e tratamento explícito de erros HTTP.
 
